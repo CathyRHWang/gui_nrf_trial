@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "eve_platform_win32.h": "c",
+        "ft_esd_touchtag.h": "c"
+    }
+}
