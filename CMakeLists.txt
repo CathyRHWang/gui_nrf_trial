@@ -39,7 +39,7 @@ list(FILTER CLICKME_SOURCES EXCLUDE REGEX ".*/App__Generated\\.c$")
 # ---------------------------------------------------------------------------
 target_sources(app PRIVATE
   src/main.c
-  src/App_Stubs.c
+  #src/App_Stubs.c
   ${CLICKME_SOURCES}
   ${ESD_CORE_SOURCES}
   ${FT_ESD_FRAMEWORK_SOURCES}

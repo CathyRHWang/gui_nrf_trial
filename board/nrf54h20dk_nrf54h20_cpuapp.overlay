@@ -1,43 +1,23 @@
-/*
- * SPI Overlay for nRF54H20 DK with BT817 Display
- * This enables spi120 which exists but is disabled by default
- */
-
-&pinctrl {
-	spi120_default: spi120_default {
-		group1 {
-			psels = <NRF_PSEL(SPIM_SCK, 0, 0)>,
-			        <NRF_PSEL(SPIM_MOSI, 0, 2)>,
-			        <NRF_PSEL(SPIM_MISO, 0, 3)>;
-		};
-	};
-
-	spi120_sleep: spi120_sleep {
-		group1 {
-			psels = <NRF_PSEL(SPIM_SCK, 0, 0)>,
-			        <NRF_PSEL(SPIM_MOSI, 0, 2)>,
-			        <NRF_PSEL(SPIM_MISO, 0, 3)>;
-			low-power-enable;
-		};
-	};
-};
+/* boards/nrf54h20dk_nrf54h20_cpuapp.overlay */
 
 &spi120 {
-	status = "okay";
-	cs-gpios = <&gpio0 4 GPIO_ACTIVE_LOW>;
-	pinctrl-0 = <&spi120_default>;
-	pinctrl-1 = <&spi120_sleep>;
-	pinctrl-names = "default", "sleep";
+    status = "okay";
 
-	bt817_display: bt817@0 {
-		compatible = "bridgetek,bt817";
-		reg = <0>;
-		spi-max-frequency = <11000000>;
-	};
+    /* If you already defined these in pinctrl, keep them; otherwise omit for now */
+    // pinctrl-0 = <&spi120_default>;
+    // pinctrl-1 = <&spi120_sleep>;
+    // pinctrl-names = "default", "sleep";
+
+    bt817_display: bt817@0 {
+        compatible = "bridgetek,bt817";
+        reg = <0>;
+        spi-max-frequency = <11000000>;
+        /* cs-gpios = <&gpioX Y GPIO_ACTIVE_LOW>;  // add when you know your CS pin */
+    };
 };
 
 / {
-	aliases {
-		spi0 = &spi120;
-	};
+    aliases {
+        spi0 = &spi120;   /* only if your code looks up 'spi0' */
+    };
 };
